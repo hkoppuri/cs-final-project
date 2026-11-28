@@ -28,13 +28,11 @@ public class FoodAPI {
         JsonNode root = mapper.readTree(response.body());
 
         JsonNode foods = root.get("foods");
-        System.out.println(foods);
 
         ArrayList<Food> results = new ArrayList<>();
 
         for (JsonNode food: foods) {
             String name = food.get("description").asText();
-            System.out.println(name);
             JsonNode nutrients = food.get("foodNutrients");
 
             double calories = 0.0;
@@ -63,12 +61,6 @@ public class FoodAPI {
 
             Food result = new Food(name, calories, protein, carbs, fat);
             results.add(result);
-
-            System.out.println("Calories: " + calories);
-            System.out.println("Protein: " + protein);
-            System.out.println("Carbs: " + carbs);
-            System.out.println("Fat: " + fat);
-
         }
 
 
