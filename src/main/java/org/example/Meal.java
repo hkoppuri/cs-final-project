@@ -1,5 +1,6 @@
 package org.example;
 import java.util.ArrayList;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 public class Meal {
 
@@ -8,6 +9,10 @@ public class Meal {
 
     public Meal(String name) {
         this.name = name;
+        this.foods = new ArrayList<>();
+    }
+
+    public Meal() {
         this.foods = new ArrayList<>();
     }
 
@@ -23,6 +28,15 @@ public class Meal {
         return foods;
     }
 
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setFoods(ArrayList<Food> foods) {
+        this.foods = foods;
+    }
+
+    @JsonIgnore
     public double getTotalCalories() {
         double total = 0.0;
         for(Food food: foods) {
@@ -30,7 +44,7 @@ public class Meal {
         }
         return total;
     }
-
+    @JsonIgnore
     public double getTotalProtein() {
         double total = 0.0;
         for(Food food: foods) {
@@ -38,7 +52,7 @@ public class Meal {
         }
         return total;
     }
-
+    @JsonIgnore
     public double getTotalCarbs() {
         double total = 0.0;
         for(Food food: foods) {
@@ -46,7 +60,7 @@ public class Meal {
         }
         return total;
     }
-
+    @JsonIgnore
     public double getTotalFat() {
         double total = 0.0;
         for(Food food: foods) {

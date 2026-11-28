@@ -17,6 +17,10 @@ public class Food {
         this.fat = fat;
     }
 
+    public Food() {
+
+    }
+
     public String getName() {
         return name;
     }
@@ -35,6 +39,26 @@ public class Food {
 
     public double getFat() {
         return fat;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setCalories(double calories) {
+        this.calories = calories;
+    }
+
+    public void setProtein(double protein) {
+        this.protein = protein;
+    }
+
+    public void setCarbs(double carbs) {
+        this.carbs = carbs;
+    }
+
+    public void setFat(double fat) {
+        this.fat = fat;
     }
 
 }

@@ -4,8 +4,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+
 public class Main {
     static void main() throws IOException, InterruptedException {
 
@@ -15,6 +14,24 @@ public class Main {
         Meal dinner = new Meal("Dinner");
         Meal snacks = new Meal("Snacks");
 
+        ArrayList<Meal> meals = new ArrayList<>();
+
+        meals.add(breakfast);
+        meals.add(lunch);
+        meals.add(dinner);
+        meals.add(snacks);
+
+        MealStorage storage = new MealStorage();
+        ArrayList<Meal> savedMeals = storage.loadMeals();
+
+        if(savedMeals.size() == 4) {
+            breakfast.setFoods(savedMeals.get(0).getFoods());
+            lunch.setFoods(savedMeals.get(1).getFoods());
+            dinner.setFoods(savedMeals.get(2).getFoods());
+            snacks.setFoods(savedMeals.get(3).getFoods());
+        }
+
+        double calorieGoal = storage.loadGoal();
         boolean running = true;
 
 
@@ -22,8 +39,15 @@ public class Main {
             System.out.println("\n===== Nutrition Tracker =====");
             System.out.println("1. Search and log food");
             System.out.println("2. View daily nutrition totals");
-            System.out.println("3. Exit");
+            System.out.println("3. Set calories goal");
+            System.out.println("4. Exit");
             System.out.println("Enter your choice: ");
+
+            if(!scanner.hasNextInt()) {
+                System.out.println("Invalid input. Please enter a number.");
+                scanner.nextLine();
+                continue;
+            }
 
             int menuChoice = scanner.nextInt();
             scanner.nextLine();
@@ -42,6 +66,11 @@ public class Main {
                     number++;
                 }
                 System.out.print("Select a food: ");
+                if(!scanner.hasNextInt()) {
+                    System.out.println("Invalid input. Please enter a food number.");
+                    scanner.nextLine();
+                    continue;
+                }
                 int choice = scanner.nextInt();
                 scanner.nextLine();
                 if (choice >= 1 && choice <= result.size()) {
@@ -57,6 +86,12 @@ public class Main {
                     System.out.println("2. Lunch");
                     System.out.println("3. Dinner");
                     System.out.println("4. Snacks");
+
+                    if(!scanner.hasNextInt()) {
+                        System.out.println("Invalid input. Please enter a meal number.");
+                        scanner.nextLine();
+                        continue;
+                    }
                     int mealChoice = scanner.nextInt();
                     scanner.nextLine();
 
@@ -109,14 +144,44 @@ public class Main {
                         + dinner.getTotalFat()
                         + snacks.getTotalFat();
 
+                double remainingCalories = calorieGoal - dailyCalories;
+
                 System.out.println("\n===== Daily Nutrition Summary =====");
                 System.out.printf("Calories: %.2f kcal%n", dailyCalories);
                 System.out.printf("Protein: %.2f g%n", dailyProtein);
                 System.out.printf("Calories: %.2f g%n", dailyCarbs);
                 System.out.printf("Calories: %.2f g%n", dailyFat);
+                System.out.printf("Calorie Goal: %.2f kcal%n", calorieGoal);
+                if(remainingCalories >= 0) {
+                    System.out.printf("Remaining Calories: %.2f kcal%n", remainingCalories);
+                } else {
+                    System.out.printf("Calories Over Goal: %.2f kcal%n", Math.abs(remainingCalories));
+                }
             }
 
             else if (menuChoice == 3) {
+                System.out.print("Enter your daily calories goal: ");
+
+                if(!scanner.hasNextDouble()) {
+                    System.out.println("Invalid input. Please enter a number.");
+                    scanner.nextLine();
+                    continue;
+                }
+                double newGoal = scanner.nextDouble();
+                scanner.nextLine();
+
+                if (newGoal > 0 && Double.isFinite(newGoal)) {
+                    calorieGoal = newGoal;
+                    System.out.println("Calorie goal updated to " + calorieGoal + " kcal!");
+                }
+                else {
+                    System.out.println("Invalid calorie goal.");
+                }
+            }
+
+            else if (menuChoice == 4) {
+                storage.saveMeals(meals);
+                storage.saveGoal(calorieGoal);
                 running = false;
                 System.out.println("Thank you for using Nutrition Tracker!");
             }
