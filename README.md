@@ -44,6 +44,10 @@ The program retrieves nutritional information from the USDA API and store meal l
 6. Allow Maven to download the required dependencies.
 7. Run Main.java.
 
+**For testing and grading, set the environment variable USDA_API_KEY to DEMO_KEY.
+
+No personal API key or registration is required for basic testing.**
+
 ## Usage
 
 1. Search and Log Food
