@@ -208,8 +208,8 @@ public class Main {
                 System.out.println("\n===== Daily Nutrition Summary =====");
                 System.out.printf("Calories: %.2f kcal%n", dailyCalories);
                 System.out.printf("Protein: %.2f g%n", dailyProtein);
-                System.out.printf("Calories: %.2f g%n", dailyCarbs);
-                System.out.printf("Calories: %.2f g%n", dailyFat);
+                System.out.printf("Carbs: %.2f g%n", dailyCarbs);
+                System.out.printf("Fat: %.2f g%n", dailyFat);
                 System.out.printf("Calorie Goal: %.2f kcal%n", calorieGoal);
                 if (remainingCalories >= 0) {
                     System.out.printf("Remaining Calories: %.2f kcal%n", remainingCalories);
