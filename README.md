@@ -8,7 +8,7 @@ It is challenging to keep track of how many calories and nutrients you consume t
 
 ## How It Works
 
-The program will allow users to:
+The program allows users to:
 
 - Search for foods using the USDA FoodData Central API.
 - View calories, protein, carbohydrates, and fats for different foods.
@@ -16,8 +16,10 @@ The program will allow users to:
 - Save and load meal information using JSON files.
 - Calculate total daily calories and macronutrients.
 - Set daily calorie goals and view their progress.
+- Adjust nutritional values based on portion sizes in grams.
+- Automatically save and restore calorie goals
 
-The program will retrieve nutritional information from the USDA API and store meal logs locally.
+The program retrieves nutritional information from the USDA API and store meal logs locally.
 
 <img width="732" height="592" alt="diagram" src="https://github.com/user-attachments/assets/3ca5a0c8-df3a-4bac-a711-693ab6ae6d86" />
 
@@ -30,30 +32,53 @@ The program will retrieve nutritional information from the USDA API and store me
 - **Library:** Jackson for JSON processing
 - **Data Storage:** Local JSON files
 - **Version Control:** Git and GitHub
+- **Build Tool:** Maven
 
 ## Setup
 
-The project is currently in the planning stage. Once implemented, users will need Java installed and access to the USDA FoodData Central API. Setup instructions will be provided as development progresses.
+1. Install Java 25 and Maven.
+2. Clone the GitHub repository.
+3. Open the project in IntelliJ IDEA.
+4. Obtain an API Key from USDA FoodData Central
+5. Configure the USDA_API_KEY environment variable in the IntelliJ run config.
+6. Allow Maven to download the required dependencies.
+7. Run Main.java.
 
 ## Usage
 
-Users will be able to run the Java application, search for foods, log meals, and view their daily nutritional totals.
+1. Search and Log Food
+2. View Daily Nutrition Totals
+3. Set Calorie Goal
+4. Exit
+
+Users can search for foods, enter portion sizes in grams, and select a meal to log their food
+
+Meal information and calorie goals are automatically saved to local JSON files when the user exits through the menu.
 
 ## Roadmap
 
-- [ ] Set up Java project and GitHub repository.
-- [ ] Create a Food class to store nutritional information.
-- [ ] Connect to the USDA FoodData Central API.
-- [ ] Implement a food search feature.
-- [ ] Allow users to log meals.
-- [ ] Save and load meal logs using JSON.
-- [ ] Calculate daily nutritional totals.
-- [ ] Create a dashboard with daily calorie goals.
-- [ ] Test the application and fix bugs.
+- [x] Set up Java project and GitHub repository.
+- [x] Create a Food class to store nutritional information.
+- [x] Connect to the USDA FoodData Central API.
+- [x] Implement a food search feature.
+- [x] Allow users to log meals.
+- [x] Save and load meal logs using JSON.
+- [x] Calculate daily nutritional totals.
+- [x] Implement calorie goals.
+- [x] Implement portion size calculations.
+- [x] Implement input validation and error handling.
+- [x] Test the application and fix bugs.
+
+## Future improvements
+
+-Create a graphical user interface.
+-Track meals by date.
+-Display historical nutrition trends.
+-Allow users to edit or remove logged foods.
 
 ## Project Documentation
 
-The `docs/` folder will contain the Eisenhower Matrix and System Diagram.
+The `docs/` folder contains the Eisenhower Matrix and System Diagram.
 
 ## Author
 
